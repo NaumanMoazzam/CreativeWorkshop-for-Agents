@@ -62,6 +62,19 @@ class PixelArtTests(unittest.TestCase):
         im.save(p)
         return p
 
+    def test_partly_covered_sprite_cell_keeps_the_ink_colour(self):
+        image = Image.new("RGBA", (60, 60), (110, 60, 30, 255))
+        image.paste((0, 0, 255, 0), (0, 0, 2, 60))
+        path = os.path.join(self.tmp, "edge.png")
+        image.save(path)
+        response = self.run_pixel_art(path, {"pixel_size": 6, "dither": "none"})
+        with Image.open(response["result"]["outputs"]["image"]["path"]) as result:
+            for x in (0, 9):
+                pixel = result.convert("RGBA").getpixel((x, 0))
+                self.assertEqual(pixel[3], 255)
+                for channel, expected in zip(pixel[:3], (110, 60, 30)):
+                    self.assertAlmostEqual(channel, expected, delta=1)
+
     def test_auto_palette_respects_color_limit_and_size_controls(self):
         photo = self._gradient_photo((96, 64))
 

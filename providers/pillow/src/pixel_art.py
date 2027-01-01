@@ -135,7 +135,8 @@ def _premultiplied_downsample(image, grid_w, grid_h):
             prem[i + 1] = (src_bytes[i + 1] * a + 127) // 255
             prem[i + 2] = (src_bytes[i + 2] * a + 127) // 255
             prem[i + 3] = a
-    small = Image.frombytes("RGBA", rgba.size, bytes(prem)).resize((grid_w, grid_h), Image.Resampling.BOX)
+    # RGBa tells Pillow these channels are already premultiplied.
+    small = Image.frombytes("RGBa", rgba.size, bytes(prem)).resize((grid_w, grid_h), Image.Resampling.BOX)
     sbytes = small.tobytes()
     rgb_out = bytearray(grid_w * grid_h * 3)
     alpha_out = bytearray(grid_w * grid_h)
