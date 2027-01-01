@@ -1,6 +1,6 @@
 capability: image.convert.pixel-art
 version: 1.0.0
-summary: Turn a photo or artwork into crisp retro pixel art with palette quantization, optional dithering and sprite outlines.
+summary: Turn a photo into a retro pixel sprite with a limited palette, optional dithering and crisp outlines.
 inputs:
   image: { type: Image, primary: true }
 outputs:
